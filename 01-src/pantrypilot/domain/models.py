@@ -4,10 +4,10 @@ from typing import Optional
 
 @dataclass
 class Item:
-    id: Optional[int]
+    id: Optional[int] = None
     name: str
     category: str
     quantity: int
     unit: str
-    expiry_date: date
+    expiry_date: Optional[date] = None
     created_at: Optional[datetime] = None
