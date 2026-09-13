@@ -42,7 +42,7 @@ class ItemRepository:
             rows = cursor.fetchall()
             return [self._row_to_item(r) for r in rows]
 
-    def update_existing_item(self, item: Item) -> Item:
+    def update(self, item: Item) -> Item:
         if item.id is None:
             raise ValueError("Ein Artikel ohne ID kann nicht aktualisiert werden")
         else:

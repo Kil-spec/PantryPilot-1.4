@@ -19,7 +19,7 @@ class ItemService:
         expiry_date: Optional[date] = None
         ) -> Item:
 
-        if quantity < 0:
+        if quantity <= 0:
             raise InvalidQuantityError(quantity)
         
         item = Item(
@@ -38,6 +38,9 @@ class ItemService:
     def get_all_items(self) -> List[Item]:
         return self.item_repo.get_all()
 
+    def update_item(self, item: Item) -> Item:
+        return self.item_repo.update(item)
+
     def delete_item(self, item_id: int):
         return self.item_repo.delete_item(item_id)
 
@@ -50,7 +53,6 @@ class ItemService:
         return [(item, risk) for item, risk in with_risk
         if risk in (RiskLevel.CRITICAL, RiskLevel.WARNING)]
 
-    def get_expired_items():
+    def get_expired_items() -> List[Tuple[Item, RiskLevel]]:
         with_risk = self.item_repo.get_all()
-        return [(item, risk) for item, risk in with_risk
-        if risk in (RiskLevel.EXPIRED)]
+        return [(item, risk) for item, risk in with_risk if risk == RiskLevel.EXPIRED]
