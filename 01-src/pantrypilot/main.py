@@ -7,14 +7,14 @@ from pantrypilot.domain.exceptions import (DuplicateItemError, InvalidQuantityEr
 app = FastAPI(title="PantryPilot", version="1.1")
 app.include_router(item_router)
 
-@app.exception_handling(ItemNotFoundError)
+@app.exception_handler(ItemNotFoundError)
 def item_not_found(request: Request, exc: ItemNotFoundError):
     return JSONResponse(
         status_code=status.HTTP_404_NOT_FOUND,
         content={"detail": str(exc)},
         )
 
-@app.exception_handling(DuplicateItemError)
+@app.exception_handler(DuplicateItemError)
 def dupe_item(request: Request, exc: DuplicateItemError):
     return JSONResponse(
         status_code=status.HTTP_409_CONFLICT,
