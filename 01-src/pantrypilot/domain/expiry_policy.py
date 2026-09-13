@@ -1,13 +1,15 @@
 from datetime import date, timedelta
 from enum import Enum
 
+
 class RiskLevel(Enum):
     SAFE = "Sicher"
     WARNING = "Warnung"
     CRITICAL = "Kritisch"
     EXPIRED = "Abgelaufen"
+    UNKNOWN = "Unbekannt"
 
-    def classify_risk(expiry_date: date, today: date) -> RiskLevel:
+def classify_risk(expiry_date: date, today: date) -> RiskLevel:
 
         if expiry_date is None:
             return RiskLevel.UNKNOWN
