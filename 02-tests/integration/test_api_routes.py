@@ -20,20 +20,20 @@ def test_create_item_api(item):
     res = item()
     assert res.status_code == 201
     data = res.json()
-    assert data["id"] and data["name"] == "Milch" and data["risk_level"] == "CRITICAL"
+    assert data["id"] and data["name"] == "Milch" and data["risk_level"] == "Kritisch"
 
 def test_create_dupe_item(item):
     item(name="Test", category="Test_cat")
     res = item(name="Test", category="Test_cat")
 
     assert res.status_code == 409
-    assert detail in res.json()
+    assert "detail" in res.json()
 
 def test_create_item_inv_q(item):
     res = item(quantity=-1)
     assert res.status_code == 422
 
-def test_get_items(client, items):
+def test_get_items(client, item):
     assert client.get("/items/").json() == []
     item(name="Test")
 
@@ -48,5 +48,5 @@ def test_delete_item(client, item):
 
     res = client.delete(f"/items/{item_id}")
     assert res.status_code == 404
-    assert res.json()["detail"] == f"Item with ID {item_id} not found"
+    assert res.json()["detail"] == f"Artikel mit der ID {item_id} wurde nicht gefunden "
 

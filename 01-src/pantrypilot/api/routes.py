@@ -14,6 +14,7 @@ def _to_response(item, risk=None) -> ItemResponse:
         id=item.id,
         name=item.name,
         category=item.category,
+        quantity=item.quantity,
         unit=item.unit,
         expiry_date=item.expiry_date,
         risk_level=risk,
@@ -30,7 +31,7 @@ def create_item(payload: ItemCreate, item_ser: ItemService = Depends(get_item_se
 
     return _to_response(item)
     
-@router.post("/", response_model=List[ItemResponse])
+@router.get("/", response_model=List[ItemResponse])
 def list_items(item_ser: ItemService = Depends(get_item_service)):
     return [_to_response(item) for item in item_ser.get_all_items()]
 
@@ -38,7 +39,7 @@ def list_items(item_ser: ItemService = Depends(get_item_service)):
 @router.get("/expiring-soon", response_model=List[ItemResponse])
 def list_expiring_soon(item_ser: ItemService = Depends(get_item_service)):
     expiring = item_ser.get_items_expiring_soon()
-    return [_to_response(item) for item, risk in expiring]
+    return [_to_response(item, risk) for item, risk in expiring]
 
 @router.get("/{item_id}", response_model=ItemResponse)
 def get_item(item_id: int, item_ser: ItemService = Depends(get_item_service)):

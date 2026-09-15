@@ -18,7 +18,7 @@ def test_classify_risk_none():
 )
 
 def test_classify_risk_w_parameters(days_offset: int, expected_risk: RiskLevel):
-    today = date(2026, 8, 1)
+    reference_date = date(2026, 8, 1)
     expiry_date = reference_date + timedelta(days=days_offset)
 
     result = classify_risk(expiry_date, reference_date=reference_date)

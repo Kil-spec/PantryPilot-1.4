@@ -22,7 +22,7 @@ class ItemRepository:
             with self.conn:
                 cursor = self.conn.execute(
                     query,
-                        (item.name, item.category, item.quantity, item.unit, item.expiry_date, now),
+                        (item.name, item.category, item.quantity, item.unit, expiry_date, now),
                     )
                 item.id = cursor.lastrowid
                 return item
@@ -71,7 +71,7 @@ class ItemRepository:
             except sqlite3.IntegrityError:
                 raise DuplicateItemError(item.name)
             
-    def delete_item(self, item_id: int) -> None:
+    def delete(self, item_id: int) -> None:
         with self.conn:
             cursor = self.conn.execute(" DELETE FROM items WHERE id = ?", (item_id,))
             if cursor.rowcount == 0:
@@ -79,7 +79,7 @@ class ItemRepository:
 
 # private
     def _row_to_item(self, row: sqlite3.Row) -> Item:
-        exp_date = data.fromisoformat(row["expiry_date"]) if row["expiry_date"] else None
+        exp_date = date.fromisoformat(row["expiry_date"]) if row["expiry_date"] else None
         created = datetime.fromisoformat(row["created_at"]) if row ["created_at"] else None
         
         return Item(

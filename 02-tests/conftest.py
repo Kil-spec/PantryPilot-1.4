@@ -6,7 +6,6 @@ from pantrypilot.repository.db import get_connection, init_db
 from pantrypilot.repository.item_repository import ItemRepository
 from pantrypilot.services.item_service import ItemService
 
-from fastapi.testclient import app
 from pantrypilot.main import app
 from pantrypilot.api.dependencies import get_db
 

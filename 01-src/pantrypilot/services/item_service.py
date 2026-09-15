@@ -32,8 +32,8 @@ class ItemService:
         return self.item_repo.add(item)
         
 
-    def get_item(item_id: int) -> Item:
-        return self.item_repo.get_from_id(item_id)
+    def get_item(self, item_id: int) -> Item:
+        return self.item_repo.get_by_id(item_id)
 
     def get_all_items(self) -> List[Item]:
         return self.item_repo.get_all()
@@ -42,17 +42,17 @@ class ItemService:
         return self.item_repo.update(item)
 
     def delete_item(self, item_id: int):
-        return self.item_repo.delete_item(item_id)
+        return self.item_repo.delete(item_id)
 
-    def get_item_at_risk() -> List[Tuple[Item, RiskLevel]]:
+    def get_item_at_risk(self) -> List[Tuple[Item, RiskLevel]]:
         items = self.item_repo.get_all()
         return [(item, classify_risk(item.expiry_date)) for item in items]
 
-    def get_items_expiring_soon() -> List[Tuple[Item, RiskLevel]]:
+    def get_items_expiring_soon(self) -> List[Tuple[Item, RiskLevel]]:
         with_risk = self.item_repo.get_all()
-        return [(item, risk) for item, risk in with_risk
+        return [(item) for item, risk in with_risk
         if risk in (RiskLevel.CRITICAL, RiskLevel.WARNING)]
 
-    def get_expired_items() -> List[Tuple[Item, RiskLevel]]:
+    def get_expired_items(self) -> List[Tuple[Item, RiskLevel]]:
         with_risk = self.item_repo.get_all()
-        return [(item, risk) for item, risk in with_risk if risk == RiskLevel.EXPIRED]
+        return [(item) for item, risk in with_risk if risk == RiskLevel.EXPIRED]

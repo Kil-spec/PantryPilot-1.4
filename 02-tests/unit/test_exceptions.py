@@ -9,7 +9,7 @@ def test_item_not_found_error():
     error = ItemNotFoundError(item_id=32)
     assert error.item_id == 32
     assert "32" in str(error)
-    assert isinstance(err, PantryPilotError)
+    assert isinstance(error, PantryPilotError)
 
 def test_invalid_quantity_error():
     error = InvalidQuantityError(quantity=-3)
