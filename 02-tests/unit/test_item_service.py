@@ -16,7 +16,7 @@ def test_invalid_quantity_raises_error(item_ser: ItemService):
 
 def test_get_by_id(item_ser: ItemService):
     item = item_ser.create_item("Kaffee", "Getränk", 2, "KG")
-    fetched = item_service.get_item(item.id)
+    fetched = item_ser.get_item(item.id)
     assert fetched.name == "Kaffee"
 
 def test_items_at_risk(item_ser: ItemService):

@@ -1,18 +1,18 @@
-from fastapi import status
+import pytest
 from datetime import date, timedelta
 
 @pytest.fixture
 def item(client):
     def _make_item(**overrides):
         payload = {
-        "name": "Milch",
-        "category": "Milchprodukt",
-        "quantity": 1,
-        "unit": "Liter",
-        "expiry_date": (date.today() + timedelta(days=1)).isoformat(),
-    }
-    payload.update(overrides)
-    return client.post("/items/", json=payload)
+            "name": "Milch",
+            "category": "Milchprodukt",
+            "quantity": 1,
+            "unit": "Liter",
+            "expiry_date": (date.today() + timedelta(days=1)).isoformat(),
+        }
+        payload.update(overrides)
+        return client.post("/items/", json=payload)
 
     return _make_item
 
