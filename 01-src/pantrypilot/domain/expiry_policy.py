@@ -9,14 +9,14 @@ class RiskLevel(Enum):
     EXPIRED = "Abgelaufen"
     UNKNOWN = "Unbekannt"
 
-def classify_risk(expiry_date: date, today: date | None = None) -> RiskLevel:
+def classify_risk(expiry_date: date, reference_date: date | None = None) -> RiskLevel:
 
         if expiry_date is None:
             return RiskLevel.UNKNOWN
 
         else:
-            reference_date = today or date.today()
-            days_left = ( expiry_date - today).days 
+            reference_date = reference_date or date.today()
+            days_left = ( expiry_date - reference_date).days 
 
             if days_left < 0:
                 return RiskLevel.EXPIRED
