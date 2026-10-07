@@ -1,7 +1,7 @@
 [project]
 name = "pantrypilot"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.1.5"
+description = "program that monitors stored items"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -9,7 +9,6 @@ dependencies = [
     "fastapi>=0.141.1",
     "httpx>=0.28.1",
     "mypy>=2.3.0",
-    "numpy>=2.5.2",
     "pydantic>=2.13.4",
     "pydantic-settings>=2.15.0",
     "pytest>=9.1.1",
