@@ -7,7 +7,7 @@ from pantrypilot.domain.expiry_policy import RiskLevel
 
 def test_invalid_quantity_raises_error(item_ser: ItemService):
     with pytest.raises(InvalidQuantityError):
-        item_service. create_item("Riegel", "Snack", -1, "Stück")
+        item_ser.create_item("Riegel", "Snack", -1, "Stück")
 
 def test_get_by_id(item_ser: ItemService):
     item = item_ser.create_item("Kaffee", "Getränk", 2, "KG")

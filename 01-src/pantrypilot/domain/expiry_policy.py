@@ -15,7 +15,7 @@ def classify_risk(expiry_date: date, today: date | None = None) -> RiskLevel:
             return RiskLevel.UNKNOWN
 
         else:
-            today = today or date.today()
+            reference_date = today or date.today()
             days_left = ( expiry_date - today).days 
 
             if days_left < 0:

@@ -48,5 +48,5 @@ def test_delete_item(client, item):
 
     res = client.delete(f"/items/{item_id}")
     assert res.status_code == 404
-    assert res.json()["detail"] == f"Artikel mit der ID {item_id} wurde nicht gefunden "
+    assert res.json()["detail"] == f"Artikel mit der ID {item_id} wurde nicht gefunden!"
 
